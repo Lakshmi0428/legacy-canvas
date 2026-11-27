@@ -1,0 +1,31 @@
+POST http://127.0.0.1:5000/api/paintings
+Content-Type: application/json
+
+{
+  "title": "greenies",
+  "artist": "v",
+  "style": "Abstract",
+  "price": 13200
+}
+
+###
+
+POST http://127.0.0.1:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "test1234",
+  "role": "artist"
+}
+
+###
+
+POST http://127.0.0.1:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test1234"
+}
