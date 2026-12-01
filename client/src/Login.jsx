@@ -58,14 +58,13 @@ export default function Login() {
             {mode === "login" ? "Create account" : "Login"}
           </a>
         </p>
-        
+
         <hr style={{ width: "100%", border: 0, borderTop: "1px solid var(--line)" }} />
-        <p className="mut">Just want to look around? No sign-up needed:</p>
+        <p className="mut"> No sign-up needed:</p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button type="button" className="chip" onClick={() => demo("buyer")}>Try demo as Buyer</button>
           <button type="button" className="chip" onClick={() => demo("artist")}>Try demo as Artist</button>
         </div>
-        <p className="mut">Please do not enter your real email or password on this demo site.</p>
       </form>
     </main>
   );
