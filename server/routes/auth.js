@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -37,4 +38,26 @@ router.post("/login", async (req, res) => {
   });
 });
 
+router.post("/demo", async (req, res) => {
+  try {
+    const role = req.body.role === "artist" ? "artist" : "buyer";
+    const email = `demo-${role}@legacycanvas.demo`;
+    let user = await User.findOne({ email });
+    if (!user) {
+      const hashed = await bcrypt.hash(randomUUID(), 10);
+      user = await User.create({
+        name: role === "artist" ? "Demo Artist" : "Demo Buyer",
+        email,
+        password: hashed,
+        role,
+      });
+    }
+    res.json({
+      token: makeToken(user),
+      user: { id: user._id, name: user.name, email, role: user.role },
+    });
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
 export default router;
